@@ -1,0 +1,22 @@
+# Основни зависимости
+pymodbus>=3.0.0
+pyserial>=3.5
+matplotlib>=3.5.0
+
+# UI и GUI
+
+# Database
+
+# Utils
+python-dotenv>=1.0.0
+
+# Logging (допълнително)
+colorlog>=6.7.0
+
+# Тестване (за разработка)
+pytest>=7.0.0
+pytest-mock>=3.10.0
+
+# Packaging
+setuptools>=65.0.0
+wheel>=0.38.0

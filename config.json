@@ -1,0 +1,272 @@
+{
+  "app": {
+    "name": "VFD SCADA",
+    "version": "1.0",
+    "log_path": "logs/",
+    "max_log_files": 5,
+    "log_rotation_size_mb": 10
+  },
+  "mode": {
+    "demo": true,
+    "commissioning": true
+  },
+  "modbus": {
+    "timeout": 1.2,
+    "retries": 2,
+    "poll_interval_ms": 1000,
+    "connection_check_interval": 5
+  },
+  "ui": {
+    "theme": "light",
+    "language": "bg",
+    "auto_refresh": true,
+    "refresh_interval_ms": 1000
+  },
+  "line": {
+    "delays_s": {
+      "default": 3
+    },
+    "mapping": {
+      "vfds": {
+        "VFD1": {
+          "role": "podavasht_shnek",
+          "name": "Подаващ шнек",
+          "max_hz": 50
+        },
+        "VFD2": {
+          "role": "zahranvasht_shnek_regulator",
+          "name": "Захранващ шнек (регулатор)",
+          "max_hz": 80
+        },
+        "VFD3": {
+          "role": "lushtachka_1",
+          "name": "Лющачка 1",
+          "max_hz": 50
+        },
+        "VFD4": {
+          "role": "lushtachka_2",
+          "name": "Лющачка 2",
+          "max_hz": 50
+        },
+        "VFD5": {
+          "role": "paddy_separator",
+          "name": "Paddy separator",
+          "max_hz": 50
+        }
+      },
+      "relays": {
+        "slave": 1,
+        "coils": {
+          "elevator": 0,
+          "stone_separator": 1,
+          "aspiration_1": 2,
+          "aspiration_2": 3
+        }
+      }
+    },
+    "sequences": {
+      "start": [
+        {
+          "type": "relay",
+          "name": "aspiration_1",
+          "value": 1,
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "relay",
+          "name": "aspiration_2",
+          "value": 1,
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "relay",
+          "name": "elevator",
+          "value": 1,
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "relay",
+          "name": "stone_separator",
+          "value": 1,
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "vfd_group",
+          "names": [
+            "VFD3",
+            "VFD4"
+          ],
+          "action": "run_recipe",
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "vfd",
+          "name": "VFD2",
+          "action": "run_recipe_then_regulate",
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "vfd",
+          "name": "VFD1",
+          "action": "run_recipe",
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "vfd",
+          "name": "VFD5",
+          "action": "run_recipe",
+          "delay_s": 0
+        }
+      ],
+      "stop": [
+        {
+          "type": "vfd",
+          "name": "VFD1",
+          "action": "stop",
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "vfd",
+          "name": "VFD2",
+          "action": "stop",
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "vfd_group",
+          "names": [
+            "VFD3",
+            "VFD4"
+          ],
+          "action": "stop",
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "relay",
+          "name": "elevator",
+          "value": 0,
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "relay",
+          "name": "stone_separator",
+          "value": 0,
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "relay",
+          "name": "aspiration_2",
+          "value": 0,
+          "delay_s": 0
+        },
+        {
+          "type": "delay",
+          "delay_s": 3
+        },
+        {
+          "type": "relay",
+          "name": "aspiration_1",
+          "value": 0,
+          "delay_s": 0
+        }
+      ]
+    }
+  },
+  "network": {
+    "relay": {
+      "ip": "192.168.1.200",
+      "port": 502
+    },
+    "vfds": {
+      "VFD1": {
+        "ip": "192.168.1.201",
+        "port": 502,
+        "unit_id": 1,
+        "enabled": false
+      },
+      "VFD2": {
+        "ip": "192.168.1.202",
+        "port": 502,
+        "unit_id": 1,
+        "enabled": false
+      },
+      "VFD3": {
+        "ip": "192.168.1.203",
+        "port": 502,
+        "unit_id": 1,
+        "enabled": false
+      },
+      "VFD4": {
+        "ip": "192.168.1.204",
+        "port": 502,
+        "unit_id": 1,
+        "enabled": false
+      },
+      "VFD5": {
+        "ip": "192.168.1.205",
+        "port": 502,
+        "unit_id": 1,
+        "enabled": false
+      }
+    }
+  },
+  "control": {
+    "huller_targets": [
+      "VFD3",
+      "VFD4"
+    ],
+    "feed_controller": "VFD2",
+    "current_target_from_recipe": true,
+    "deadband_a": 0.5,
+    "vfd2_step_hz": 0.5,
+    "vfd2_min_hz": 20.0,
+    "vfd2_max_hz": 80.0
+  }
+}
